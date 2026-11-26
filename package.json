@@ -1,0 +1,20 @@
+{
+  "name": "guardian-sweep",
+  "version": "1.0.0",
+  "description": "Guardian Sweep — set-it-and-forget-it savings automation on Reactive Network: watches incoming transfers on Base Sepolia and auto-saves a fixed share into a savings bucket. No bot to keep running.",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:base-sepolia": "hardhat run scripts/deploy-base-sepolia.js --network baseSepolia",
+    "deploy:lasna": "hardhat run scripts/deploy-lasna.js --network lasna",
+    "demo": "hardhat run scripts/demo.js --network baseSepolia"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.1.2",
+    "@nomicfoundation/hardhat-ethers": "^3.1.4",
+    "chai": "^4.5.0",
+    "ethers": "^6.17.0",
+    "hardhat": "^2.30.0"
+  }
+}
