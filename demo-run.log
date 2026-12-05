@@ -1,0 +1,11 @@
+
+> guardian-sweep@1.0.0 demo
+> hardhat run scripts/demo.js --network baseSepolia
+
+1) Minting + depositing 1000.0 SWEEP for 0xe97aFa2cAf1B9e5B336e4492E2C270b0f9A4c661
+   savings before: 440.0
+2) Sending income transfer of 100.0 SWEEP to user…
+   income tx: 0xb5121698173e5d683658fac71f6cf8b97ca078239e1eaea2a1b6dc35254b86fe
+3) Waiting for the reactive callback (Lasna -> Base Sepolia)…
+   AutoSaved! savings now: 480.0 SWEEP
+   spending: 1520.0 SWEEP
