@@ -24,14 +24,16 @@ Guardian Sweep is a set-it-and-forget-it savings automation built on Reactive Ne
 
 **Why Reactive is the engine, not an add-on.** The trigger lives on one chain's logs; the action must happen without any human or bot in the loop. Remove the reactive contract and the loop does not exist.
 
-**Proof it runs.** Local test suite (6/6) etches a mock system contract at the real `0x8888…8888` address and runs the full loop: subscription criteria → sub-threshold income ignored → callback requested → delivered through a mock proxy → exactly 20% lands in savings → unauthenticated callbacks rejected. On-chain loop hashes to be attached after testnet deployment.
+**Proof it runs.** Local test suite (6/6) etches a mock system contract at the real `0x8888…8888` address and runs the full loop: subscription criteria → sub-threshold income ignored → callback requested → delivered through a mock proxy → exactly 20% lands in savings → unauthenticated callbacks rejected.
 
-## Submission checklist (fill after deploy)
-- [ ] Public repo URL: https://github.com/dzatm/guardian-sweep *(to create via browser upload — see REPORT.md)*
-- [ ] SweepToken (Base Sepolia): `0x…`
-- [ ] GuardianReactive (Lasna): `0x…`
-- [ ] GuardianVault (Base Sepolia): `0x…`
-- [ ] Income tx (Base Sepolia): `0x…`
-- [ ] Reactive tx (Lasna): `0x…`
-- [ ] Callback tx (Base Sepolia): `0x…`
+**Live on testnet (deployed 5 Dec 2026).** The full cross-chain loop has fired on-chain three times: income `Transfer` on Base Sepolia → `IncomeDetected` on Lasna → `AutoSaved` callback on Base Sepolia moving exactly 20% to savings (1000 SWEEP → 200 saved; 100 SWEEP → 20 saved ×2). Demo end state: spending 760 SWEEP, savings 240 SWEEP — all without any bot, keeper, or human in the loop.
+
+## Submission checklist (filled after deploy)
+- [x] Public repo URL: https://github.com/dzatm/guardian-sweep
+- [x] SweepToken (Base Sepolia): `0x74559C11d27b0522854D6431e1374780e147124f` — deploy tx `0x68f20636bbfce2c96acf936bb6b608727e3f58f12b546912582b9d7cc6121211`
+- [x] GuardianReactive (Lasna): `0x088e8ce77eC19EA5953a35074e7D010DE0a77b06` — deploy tx `0xc066f5a2f78bc8e254cffc0e86e15b9d3fe144a41cd8919198e165d6408d38f7`, setVault tx `0x74a232803632ea3c2db9d0e698493306b91da28a35694badbbacd1e7874c896b`
+- [x] GuardianVault (Base Sepolia): `0x8405C4506c8f0EB083Bde2D075eEFf8c2f161261` — deploy tx `0xf92de64a8052878a8eae0a2726b0a4e0ee90ad82d151aaffc0e2975d80ff345e`
+- [x] Income tx (Base Sepolia): `0x1008431f84388edba853c2567c10beb1b92c441968bf2675e25c555cc8795bc3` (100 SWEEP transfer; initial 1000 SWEEP mint also triggered the loop)
+- [x] Reactive txs (Lasna, `IncomeDetected`): `0x07902b4de0f63d45c78176f6c2a3691db0d1f9d340812b0211fc914d30fff60f`, `0x20a00fb0a87b29e8c18e0e4f5a7c85d2e64311f4a0f17881c169914273eb5319`, `0xadf0939800fb764da547901975e7f3442b7ba6c1d39b83a9c6d71fe90e4a910c`
+- [x] Callback txs (Base Sepolia, `AutoSaved`): `0x4a75ed15273b391a7d90cf3da03dec1948b1e929f040780d81bc9544965431b1` (1000 → 200 saved), `0x59a877a4cf78c41da5960ec82b16a9a4a70c52497d5f03f07bd55ee2c304a91f` (100 → 20 saved), `0xdc7bc248aed621560656149b269a5baad64e8e9f3433ac36f016e3537a217a2e` (100 → 20 saved)
 - [ ] Demo video < 3 min: *(record `npm run demo` output + explorer views)*
